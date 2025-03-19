@@ -1,0 +1,41 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "po",
+      "camelcase": "Po",
+      "title": "PO/POT",
+      "scope": "source.po",
+      "file-types": [
+        "po",
+        "pot"
+      ],
+      "injection-regex": "^po$",
+      "class-name": "TreeSitterPo"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "gettext translation files (.po/.pot)",
+    "authors": [
+      {
+        "name": "Erasin Wang",
+        "email": "erasinoo@gmail.com",
+        "url": "https://github.com/erasin"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/tree-sitter-grammars/tree-sitter-po"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true,
+    "zig": false
+  }
+}

@@ -1,7 +1,7 @@
 [package]
 name = "tree-sitter-po"
 description = "PO grammar for tree-sitter"
-version = "0.0.1"
+version = "0.1.0"
 authors = [
 	"Erasin Wang <erasinoo@gmail.com>",
 	"Amaan Qureshi <amaanq12@gmail.com>",
@@ -21,7 +21,10 @@ include = ["bindings/rust/*", "grammar.js", "queries/*", "src/*"]
 path = "bindings/rust/lib.rs"
 
 [dependencies]
-tree-sitter = "~0.20.9"
+tree-sitter-language = "0.1"
 
 [build-dependencies]
-cc = "1.0"
+cc = "1.1"
+
+[dev-dependencies]
+tree-sitter = "0.25"
