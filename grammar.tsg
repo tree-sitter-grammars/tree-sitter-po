@@ -1,0 +1,117 @@
+// PO grammar for tree-sitter (native DSL).
+// Translated from grammar.js.
+
+grammar {
+    language: "po",
+}
+
+rule source_file { repeat(choice(message, comment)) }
+
+rule message {
+    seq(
+        optional(msgctxt),
+        msgid,
+        optional(msgid_plural),
+        optional(msgstr),
+        optional(msgstr_plural),
+    )
+}
+
+rule msgctxt { seq("msgctxt", string) }
+
+rule msgid {
+    seq(
+        choice("msgid", seq("msgid", "[", number, "]")),
+        repeat1(string),
+    )
+}
+
+rule msgid_plural {
+    seq(
+        choice("msgid_plural", seq("msgid_plural", "[", number, "]")),
+        repeat1(string),
+    )
+}
+
+rule msgstr {
+    choice(
+        repeat1(seq("msgstr", "[", number, "]", repeat1(string))),
+        seq("msgstr", repeat1(string)),
+    )
+}
+
+rule msgstr_plural {
+    seq(
+        choice("msgstr_plural", seq("msgstr_plural", "[", number, "]")),
+        string,
+    )
+}
+
+rule comment {
+    choice(
+        translator_comment,
+        extracted_comment,
+        reference,
+        flag,
+        previous_untranslated_string,
+        seq("#", text),
+    )
+}
+
+rule translator_comment { seq("#.", optional(text)) }
+
+rule extracted_comment {
+    seq("#|", optional(choice("msgid", "msgid_plural")), string)
+}
+
+rule reference { seq("#:", optional(text)) }
+
+rule flag { seq("#,", optional(text)) }
+
+rule previous_untranslated_string {
+    seq(
+        choice("#~", "#~|"),
+        optional(choice(
+            "msgctxt",
+            "msgid",
+            "msgid_plural",
+            "msgstr",
+            seq("msgstr", "[", number, "]"),
+        )),
+        string,
+    )
+}
+
+rule number { regexp(r"([0-9]+|[0-9][0-9,]+[0-9])(\.[0-9]*)?") }
+
+rule string {
+    choice(seq(
+        "\"",
+        repeat(choice(string_fragment, _escape_sequence)),
+        "\"",
+    ))
+}
+
+rule string_fragment { token_immediate(prec(1, regexp(r#"[^"\\]+"#))) }
+
+rule _escape_sequence {
+    choice(
+        prec(2, token_immediate(seq("\\", regexp(r#"[^abfnrtvxu'\"\\\?]"#)))),
+        prec(1, escape_sequence),
+    )
+}
+
+rule escape_sequence {
+    token_immediate(seq(
+        "\\",
+        choice(
+            regexp(r"[^xu0-7]"),
+            regexp(r"[0-7]{1,3}"),
+            regexp(r"x[0-9a-fA-F]{2}"),
+            regexp(r"u[0-9a-fA-F]{4}"),
+            regexp(r"u\{[0-9a-fA-F]+\}"),
+        ),
+    ))
+}
+
+rule text { regexp(r".*") }
