@@ -1,27 +1,30 @@
 [package]
-name = "tree-sitter-po"
-description = "PO grammar for tree-sitter"
-version = "0.0.1"
 authors = [
-	"Erasin Wang <erasinoo@gmail.com>",
-	"Amaan Qureshi <amaanq12@gmail.com>",
+  "Erasin Wang <erasinoo@gmail.com>",
+  "Amaan Qureshi <amaanq12@gmail.com>",
 ]
-license = "MIT"
-readme = "bindings/rust/README.md"
-keywords = ["incremental", "parsing", "po", "gettext"]
-categories = ["parsing", "text-editors"]
-repository = "https://github.com/erasin/tree-sitter-po"
-edition = "2021"
 autoexamples = false
+categories = [ "parser-implementations", "parsing", "text-editors" ]
+description = "PO grammar for tree-sitter"
+edition = "2024"
+keywords = [ "incremental", "parsing", "tree-sitter", "po" ]
+license = "MIT"
+name = "tree-sitter-po"
+readme = "README.md"
+repository = "https://github.com/tree-sitter-grammars/tree-sitter-po"
+version = "0.0.1"
 
 build = "bindings/rust/build.rs"
-include = ["bindings/rust/*", "grammar.js", "queries/*", "src/*"]
+include = [ "bindings/rust/*", "grammar.js", "queries/*", "src/*", "tree-sitter.json", "/LICENSE" ]
 
 [lib]
 path = "bindings/rust/lib.rs"
 
 [dependencies]
-tree-sitter = "~0.20.9"
+tree-sitter-language = "0.1"
 
 [build-dependencies]
-cc = "1.0"
+cc = "1.2"
+
+[dev-dependencies]
+tree-sitter = "0.27.3"
